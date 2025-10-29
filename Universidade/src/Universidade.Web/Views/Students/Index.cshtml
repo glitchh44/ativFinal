@@ -1,0 +1,29 @@
+﻿@model IEnumerable<Universidade.Application.ViewModels.StudentVM>
+@{
+    ViewData["Title"] = "Alunos";
+}
+<h1>@ViewData["Title"]</h1>
+<p><a class="btn btn-primary" asp-action="Create">Novo Aluno</a></p>
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+<table class="table table-striped">
+    <thead><tr><th>Nome</th><th>RA</th><th>Email</th><th>Nasc.</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.Name</td>
+                <td>@s.RegistrationNumber</td>
+                <td>@s.Email</td>
+                <td>@s.BirthDate.ToString("dd/MM/yyyy")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@s.Id">Detalhes</a> |
+                    <a asp-action="Edit" asp-route-id="@s.Id">Editar</a> |
+                    <a asp-action="Delete" asp-route-id="@s.Id">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
